@@ -1,10 +1,11 @@
-# Default ignored files
+
 /shelf/
 /workspace.xml
 
 /.venv
 /env
 /venv
+/myenv
 
 /.idea
 
