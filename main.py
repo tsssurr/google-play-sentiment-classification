@@ -40,6 +40,7 @@ def main():
     print("\n=== Text Preprocessing ===")
     print("Memulai pembersihan teks, ini mungkin memakan waktu beberapa menit karena proses stemming...")
     
+    # Mencegah error jika ada baris ulasan yang kosong (NaN)
     df_reviews['content'] = df_reviews['content'].fillna("")
     
     df_reviews['teks_bersih'] = df_reviews['content'].apply(pipeline_preprocessing)
