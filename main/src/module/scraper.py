@@ -3,8 +3,6 @@ import pandas as pd
 import os
 
 def playstore_scraper(app_id, count):
-    # print(f"Memulai proses scraping untuk aplikasi: {app_id}...")
-
     result, continuation_token = reviews(
         app_id,
         lang='id',          
