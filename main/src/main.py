@@ -1,11 +1,11 @@
 import os
 import pandas as pd
-from scraper import playstore_scraper
-from preprocessing import pipeline_preprocessing
+from module.scraper import playstore_scraper
+from module.preprocessing import pipeline_preprocessing
 
 TARGET_APP_ID = 'id.dana'
 RATING_COUNT = 1000
-OUTPUT_DIR = "../dataset"
+OUTPUT_DIR = "dataset"
 
 RAW_FILE = os.path.join(OUTPUT_DIR, f"dataset_{TARGET_APP_ID}_raw.csv")
 CLEAN_FILE = os.path.join(OUTPUT_DIR, f"dataset_{TARGET_APP_ID}_bersih.csv")
