@@ -1,6 +1,5 @@
 from google_play_scraper import Sort, reviews
 import pandas as pd
-import os
 
 def playstore_scraper(app_id, count):
     result, continuation_token = reviews(

@@ -8,11 +8,9 @@ stemmer = StemmerFactory().create_stemmer()
 stopword = StopWordRemoverFactory().create_stop_word_remover()
 
 try:
-    # Mendapatkan path absolut dari folder 'main'
-    MODULE_DIR = os.path.dirname(os.path.abspath(__file__)) # folder: main/src/module
-    MAIN_DIR = os.path.dirname(os.path.dirname(MODULE_DIR)) # folder: main
-    
-    # Membangun path absolut untuk file kamus
+    MODULE_DIR = os.path.dirname(os.path.abspath(__file__)) 
+    MAIN_DIR = os.path.dirname(os.path.dirname(MODULE_DIR)) 
+   
     colloquial_path = os.path.join(MAIN_DIR, 'dictionary', 'colloquial-indonesian-lexicon', 'colloquial-indonesian-lexicon.csv')
     additional_path = os.path.join(MAIN_DIR, 'dictionary', 'additional-word-dictionary', 'additional.csv')
 
@@ -34,21 +32,11 @@ def text_normalizer(text):
     return ' '.join(normalized_words)
 
 def pipeline_preprocessing(raw_text):
-    # 1. Case Folding
     text = raw_text.lower()
-    
-    # 2. Cleansing 
     text = re.sub(r'[^a-z\s]', '', text)
-    
-    # 3. Normalisasi 
     text = text_normalizer(text)
-    
-    # 4. Stopword Removal
     text = stopword.remove(text)
-    
-    # 5. Stemming
     clean_text = stemmer.stem(text)
-    
     return clean_text
 
 # Test
