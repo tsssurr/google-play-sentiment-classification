@@ -12,7 +12,6 @@ st.set_page_config(
     layout="centered" 
 )
 
-# 1. Caching Model
 @st.cache_resource
 def load_models():
     model_dir = os.path.join(os.path.dirname(__file__), 'model')
