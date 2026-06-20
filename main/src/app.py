@@ -1,7 +1,7 @@
 import streamlit as st
 import pandas as pd
 import joblib
-import matplotlib.pyplot as plt
+import plotly.express as px
 import os
 from module.scraper import playstore_scraper
 from module.preprocessing import pipeline_preprocessing
@@ -42,25 +42,41 @@ def main():
             st.warning("Mohon masukkan ID Aplikasi terlebih dahulu (contoh: id.dana).")
             return
 
-        with st.spinner(f"Mengumpulkan ulasan dan menganalisis..."):
+        app_id_clean = app_id.strip()
+        cache_dir = os.path.join(os.path.dirname(__file__), 'data')
+        os.makedirs(cache_dir, exist_ok=True)
+        cache_file = os.path.join(cache_dir, f"{app_id_clean}_cache.csv")
+
+        if os.path.exists(cache_file):
+            st.info(f"✨ Menampilkan hasil analisis tersimpan untuk aplikasi: **{app_id_clean}**")
             try:
-                df = playstore_scraper(app_id.strip(), RATING_COUNT)
-                
-                if df is None or df.empty:
-                    st.error("Tidak ada ulasan yang ditemukan. Pastikan ID Aplikasi benar.")
-                    return
-
-                nama_kolom_ulasan = 'content' if 'content' in df.columns else df.columns[0]
-
-                df['teks_bersih'] = df[nama_kolom_ulasan].apply(pipeline_preprocessing)
-
-                X_tfidf = vectorizer.transform(df['teks_bersih'])
-
-                df['Sentimen'] = model.predict(X_tfidf)
-                
+                df = pd.read_csv(cache_file)
             except Exception as e:
-                st.error(f"Terjadi kesalahan pada proses analisis: {e}")
+                st.error(f"Gagal memuat cache: {e}")
                 return
+        else:
+            with st.spinner(f"Mengumpulkan ulasan dan menganalisis..."):
+                try:
+                    df = playstore_scraper(app_id_clean, RATING_COUNT)
+                    
+                    if df is None or df.empty:
+                        st.error("Tidak ada ulasan yang ditemukan. Pastikan ID Aplikasi benar.")
+                        return
+
+                    nama_kolom_ulasan = 'content' if 'content' in df.columns else df.columns[0]
+
+                    df['teks_bersih'] = df[nama_kolom_ulasan].apply(pipeline_preprocessing)
+
+                    X_tfidf = vectorizer.transform(df['teks_bersih'])
+
+                    df['Sentimen'] = model.predict(X_tfidf)
+                    
+                    # Simpan hasil ke cache
+                    df.to_csv(cache_file, index=False)
+                    
+                except Exception as e:
+                    st.error(f"Terjadi kesalahan pada proses analisis: {e}")
+                    return
 
         st.subheader("Ringkasan Sentimen")
         
@@ -109,29 +125,37 @@ def main():
             
         with chart_col2:
             st.markdown("**Persentase Sentimen**")
-            fig, ax = plt.subplots(figsize=(4, 4))
             
-            warna_custom = []
+            warna_custom = {}
             for label in sentimen_counts.index:
                 if label in ['positif', 1]:
-                    warna_custom.append('#0068c9') 
+                    warna_custom[label] = '#0068c9' 
                 elif label in ['negatif', 0]:
-                    warna_custom.append('#F44336') 
+                    warna_custom[label] = '#F44336' 
                 else:
-                    warna_custom.append('#9E9E9E') 
+                    warna_custom[label] = '#9E9E9E' 
     
-            ax.pie(
-                sentimen_counts.values, 
-                labels=sentimen_counts.index, 
-                autopct='%1.1f%%', 
-                startangle=140, 
-                colors=warna_custom, 
-                textprops={'fontsize': 10, 'color': '#333333'},
-                shadow=False,
-                wedgeprops={'edgecolor': 'white', 'linewidth': 1.5}
+            fig = px.pie(
+                values=sentimen_counts.values, 
+                names=sentimen_counts.index, 
+                color=sentimen_counts.index,
+                color_discrete_map=warna_custom,
+                hole=0.3 # Membuatnya sedikit color='rgba(0,0,0,0)'seperti donut chart (opsional, tapi terlihat lebih modern)
             )
-            ax.axis('equal')
-            st.pyplot(fig)
+            
+            fig.update_traces(
+                textposition='inside', 
+                textinfo='percent+label',
+                marker=dict(line=dict(color='#0e1117', width=5))
+            )
+            
+            fig.update_layout(
+                margin=dict(t=15, b=15, l=15, r=15),
+                showlegend=False,
+                height=325
+            )
+            
+            st.plotly_chart(fig, use_container_width=True)
 
         st.write("---")
         
