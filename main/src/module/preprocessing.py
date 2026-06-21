@@ -38,14 +38,3 @@ def pipeline_preprocessing(raw_text):
     text = stopword.remove(text)
     clean_text = stemmer.stem(text)
     return clean_text
-
-# Test
-# df_reviews = pd.read_csv('dataset/dataset_id.dana_raw.csv')
-# df_reviews['teks_bersih'] = df_reviews['content'].apply(pipeline_preprocessing)
-# print(df_reviews.head())
-
-# if df_reviews is not None:
-#     output_dir = "dataset"
-#     os.makedirs(output_dir, exist_ok=True)
-#     nama_file = os.path.join(output_dir, f"dataset.csv")
-#     df_reviews.to_csv(nama_file, index=False, encoding='utf-8')
