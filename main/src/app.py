@@ -43,7 +43,7 @@ def main():
             return
 
         app_id_clean = app_id.strip()
-        cache_dir = os.path.join(os.path.dirname(__file__), 'data')
+        cache_dir = os.path.join(os.path.dirname(__file__), 'cache')
         os.makedirs(cache_dir, exist_ok=True)
         cache_file = os.path.join(cache_dir, f"{app_id_clean}_cache.csv")
 
@@ -140,7 +140,7 @@ def main():
                 names=sentimen_counts.index, 
                 color=sentimen_counts.index,
                 color_discrete_map=warna_custom,
-                hole=0.3 # Membuatnya sedikit color='rgba(0,0,0,0)'seperti donut chart (opsional, tapi terlihat lebih modern)
+                hole=0.3
             )
             
             fig.update_traces(
