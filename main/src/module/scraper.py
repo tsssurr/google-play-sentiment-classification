@@ -6,7 +6,7 @@ def playstore_scraper(app_id, count):
         app_id,
         lang='id',          
         country='id',       
-        sort=Sort.NEWEST,   
+        sort=Sort.NEWEST.MOST_RELEVANT,   
         count=count         
     )
 

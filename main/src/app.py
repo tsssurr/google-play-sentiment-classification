@@ -15,13 +15,13 @@ st.set_page_config(
 @st.cache_resource
 def load_models():
     model_dir = os.path.join(os.path.dirname(__file__), 'model')
-    model = joblib.load(os.path.join(model_dir, 'multinomial_naive_bayes.pkl'))
-    vectorizer = joblib.load(os.path.join(model_dir, 'tfidf_vectorizer.pkl'))
+    model = joblib.load(os.path.join(model_dir, 'multinomial_naive_bayes_4.pkl'))
+    vectorizer = joblib.load(os.path.join(model_dir, 'tfidf_vectorizer_4.pkl'))
     return model, vectorizer
 
 def main():
     model, vectorizer = load_models()
-    RATING_COUNT = 1000
+    RATING_COUNT = 10
 
     st.markdown("<h1 style='text-align: center;'>🔍 Analisis Sentimen Play Store</h1>", unsafe_allow_html=True)    
     st.markdown("<p style='text-align: center; color: gray; font-size: 1.1em;'>Masukkan ID Aplikasi Play Store untuk menganalisis sentimen ulasan secara otomatis.</p>", unsafe_allow_html=True)
@@ -140,7 +140,7 @@ def main():
                 names=sentimen_counts.index, 
                 color=sentimen_counts.index,
                 color_discrete_map=warna_custom,
-                hole=0.3 # Membuatnya sedikit color='rgba(0,0,0,0)'seperti donut chart (opsional, tapi terlihat lebih modern)
+                hole=0.3
             )
             
             fig.update_traces(

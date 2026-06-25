@@ -3,9 +3,19 @@ import re
 import os
 from Sastrawi.Stemmer.StemmerFactory import StemmerFactory
 from Sastrawi.StopWordRemover.StopWordRemoverFactory import StopWordRemoverFactory
+from Sastrawi.StopWordRemover.StopWordRemover import StopWordRemover
+from Sastrawi.Dictionary.ArrayDictionary import ArrayDictionary
 
 stemmer = StemmerFactory().create_stemmer()
-stopword = StopWordRemoverFactory().create_stop_word_remover()
+
+stopword_factory = StopWordRemoverFactory()
+stopwords = stopword_factory.get_stop_words()
+negation_words = ['tidak', 'bukan', 'belum', 'jangan', 'tak', 'tiada', 'nggak', 'enggak', 'kurang']
+for word in negation_words:
+    if word in stopwords:
+        stopwords.remove(word)
+dictionary = ArrayDictionary(stopwords)
+stopword = StopWordRemover(dictionary)
 
 try:
     MODULE_DIR = os.path.dirname(os.path.abspath(__file__)) 
