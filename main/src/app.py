@@ -15,8 +15,8 @@ st.set_page_config(
 @st.cache_resource
 def load_models():
     model_dir = os.path.join(os.path.dirname(__file__), 'model')
-    model = joblib.load(os.path.join(model_dir, 'multinomial_naive_bayes.pkl'))
-    vectorizer = joblib.load(os.path.join(model_dir, 'tfidf_vectorizer.pkl'))
+    model = joblib.load(os.path.join(model_dir, 'multinomial_naive_bayes_3.pkl'))
+    vectorizer = joblib.load(os.path.join(model_dir, 'tfidf_vectorizer_3.pkl'))
     return model, vectorizer
 
 def main():
