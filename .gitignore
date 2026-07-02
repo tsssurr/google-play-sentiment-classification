@@ -10,8 +10,8 @@
 
 /.idea
 
-/dataset
-/other
+dataset
+other
 
 /__pycache__
 /main/src/module/__pycache__
